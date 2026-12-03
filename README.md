@@ -119,7 +119,9 @@ Rutas: `/api/stripe/checkout` (crea la sesión de Checkout), `/api/stripe/portal
    - crea el webhook de producción de Stripe (sección 5).
 4. La ruta de corrección declara `maxDuration = 120` segundos; si tu plan de Vercel tiene un límite menor, ajústalo en `src/app/api/submissions/grade/route.ts`.
 
-En producción el modo local está desactivado: sin Supabase, `/login` muestra un aviso de configuración pendiente.
+**Vista previa sin configurar nada**: si despliegas sin variables de entorno, la app arranca en modo demostración (IA simulada, usuario de demostración, premium de prueba). Los datos se guardan en el directorio temporal de la función de Vercel: se pierden con cada despliegue o reinicio y pueden no coincidir entre instancias. Es solo para enseñar la app.
+
+En cuanto configures `ANTHROPIC_API_KEY` sin Supabase, el modo demostración se desactiva (para que nadie gaste tu crédito de IA con el usuario compartido), salvo `ALLOW_LOCAL_MODE=true`. Con Supabase configurado, el modo demostración no existe.
 
 ---
 
@@ -167,7 +169,7 @@ tests/                    Vitest
 
 **Técnica**
 
-15. **Modo local sin Supabase** (`.data/local-db.json` y usuario de demostración) para cumplir el «arranque con un solo comando». Solo en desarrollo, salvo `ALLOW_LOCAL_MODE=true`.
+15. **Modo local sin Supabase** (`.data/local-db.json` y usuario de demostración) para cumplir el «arranque con un solo comando». En producción se permite solo con IA simulada (vista previa gratuita en Vercel, datos en el directorio temporal) o con `ALLOW_LOCAL_MODE=true`.
 16. **`cacheComponents` desactivado**: casi todas las páginas dependen de la sesión; se usa el renderizado dinámico clásico.
 17. **Sin `next/font/google`**: fuentes del sistema, para no depender de descargas en el build.
 18. **Columnas protegidas**: el usuario solo puede actualizar `variety`, `certifier` y `ui_language` de su perfil (privilegios por columna); el plan, Stripe y el contador solo los cambia el servidor con service role. El contador se incrementa con una función SQL atómica.

@@ -1,6 +1,7 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { GRAMMAR_TOPICS } from "@/config/exams";
 import { MOCK_GRAMMAR_QUESTIONS } from "@/lib/ai/mock-data";
@@ -37,7 +38,8 @@ interface LocalDb {
   grammar_answers: GrammarAnswerRow[];
 }
 
-const DB_DIR = path.join(process.cwd(), ".data");
+// En Vercel solo se puede escribir en el directorio temporal (datos efímeros).
+const DB_DIR = process.env.VERCEL ? path.join(os.tmpdir(), "correctorc1") : path.join(process.cwd(), ".data");
 const DB_FILE = path.join(DB_DIR, "local-db.json");
 
 function seed(): LocalDb {

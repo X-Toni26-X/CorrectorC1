@@ -31,20 +31,22 @@ export const env = {
 
 export const isSupabaseConfigured = Boolean(env.supabaseUrl && env.supabaseAnonKey && env.supabaseServiceRoleKey);
 
+export const isMockAI = value("MOCK_AI") === "true" || !env.anthropicApiKey;
+
 /**
- * Modo local: sin Supabase, los datos se guardan en un archivo JSON y hay un
- * usuario de demostración. Solo para desarrollo; en producción hay que activarlo
- * explícitamente con ALLOW_LOCAL_MODE=true.
+ * Modo local (demostración): sin Supabase, los datos se guardan en un archivo
+ * JSON y hay un usuario de demostración. Se permite en desarrollo y, en
+ * producción, cuando la IA está simulada (sin coste: sirve de vista previa en
+ * Vercel sin configurar nada) o con ALLOW_LOCAL_MODE=true.
  */
 export const isLocalMode = !isSupabaseConfigured;
-export const isLocalModeAllowed = isLocalMode && (!env.isProduction || value("ALLOW_LOCAL_MODE") === "true");
-
-export const isMockAI = value("MOCK_AI") === "true" || !env.anthropicApiKey;
+export const isLocalModeAllowed =
+  isLocalMode && (!env.isProduction || isMockAI || value("ALLOW_LOCAL_MODE") === "true");
 
 export const isStripeConfigured = Boolean(env.stripeSecretKey && env.stripePriceId);
 
-/** El botón de "pasar a premium" de prueba solo existe en desarrollo y sin Stripe. */
-export const isDevPremiumEnabled = !env.isProduction && !isStripeConfigured;
+/** El botón de "pasar a premium" de prueba: sin Stripe, en desarrollo o en el modo demostración. */
+export const isDevPremiumEnabled = !isStripeConfigured && (!env.isProduction || isLocalModeAllowed);
 
 export function isAdminEmail(email: string | null | undefined): boolean {
   if (!email) return false;
