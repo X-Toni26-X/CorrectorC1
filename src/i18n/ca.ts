@@ -27,7 +27,11 @@ export const ca = {
     disclaimerShort: "Nota orientativa, no oficial.",
     independent: "Eina independent, sense relació amb la JQCV, la Generalitat ni cap organisme certificador.",
     mockBanner: "Mode simulació: les correccions i els enunciats són dades d'exemple.",
-    localBanner: "Mode local: les dades es guarden en aquest ordinador (.data/local-db.json).",
+    localBanner: "Mode demostració: les dades són temporals i es poden esborrar en qualsevol moment.",
+    notFoundTitle: "No s'ha trobat la pàgina",
+    notFoundBody: "La pàgina o el contingut que busques no existeix.",
+    notFoundDemo: "En el mode demostració les dades són temporals: si s'han reiniciat, les tasques i correccions anteriors ja no hi són. Torna a començar des del tauler.",
+    backToDashboard: "Ves al tauler",
   },
   nav: {
     home: "Inici",

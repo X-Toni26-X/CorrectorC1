@@ -10,7 +10,6 @@ import { AI_LIMITS, rateLimit } from "@/lib/rate-limit";
 import { aggregateRecurringErrors } from "@/lib/recurring";
 import { grammarTestRequestSchema } from "@/lib/schemas";
 
-export const maxDuration = 60;
 
 export async function POST(request: Request) {
   const user = await getSessionUser();

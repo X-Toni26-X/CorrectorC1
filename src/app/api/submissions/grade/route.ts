@@ -10,7 +10,6 @@ import { AI_LIMITS, rateLimit } from "@/lib/rate-limit";
 import { gradeRequestSchema } from "@/lib/schemas";
 import { countWords, wordRangePenalty } from "@/lib/words";
 
-export const maxDuration = 120;
 
 export async function POST(request: Request) {
   const user = await getSessionUser();

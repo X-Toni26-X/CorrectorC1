@@ -117,7 +117,7 @@ Rutas: `/api/stripe/checkout` (crea la sesión de Checkout), `/api/stripe/portal
 3. Despliega. Después:
    - añade `https://TU_DOMINIO/auth/callback` a las *Redirect URLs* de Supabase;
    - crea el webhook de producción de Stripe (sección 5).
-4. La ruta de corrección declara `maxDuration = 120` segundos; si tu plan de Vercel tiene un límite menor, ajústalo en `src/app/api/submissions/grade/route.ts`.
+4. Ninguna ruta fija `maxDuration`: se usa el límite por defecto del proyecto (300 s con Fluid Compute, suficiente para la corrección). Así todas las rutas comparten la misma configuración y Vercel puede agruparlas en una sola función, lo que necesita el modo demostración.
 
 **Vista previa sin configurar nada**: si despliegas sin variables de entorno, la app arranca en modo demostración (IA simulada, usuario de demostración, premium de prueba). Los datos se guardan en el directorio temporal de la función de Vercel: se pierden con cada despliegue o reinicio y pueden no coincidir entre instancias. Es solo para enseñar la app.
 

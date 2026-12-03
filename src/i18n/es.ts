@@ -25,7 +25,11 @@ export const es: Dictionary = {
     disclaimerShort: "Nota orientativa, no oficial.",
     independent: "Eina independent, sense relació amb la JQCV, la Generalitat ni cap organisme certificador.",
     mockBanner: "Modo simulación: las correcciones y los enunciados son datos de ejemplo.",
-    localBanner: "Modo local: los datos se guardan en este ordenador (.data/local-db.json).",
+    localBanner: "Modo demostración: los datos son temporales y pueden borrarse en cualquier momento.",
+    notFoundTitle: "No se ha encontrado la página",
+    notFoundBody: "La página o el contenido que buscas no existe.",
+    notFoundDemo: "En el modo demostración los datos son temporales: si se han reiniciado, las tareas y correcciones anteriores ya no están. Vuelve a empezar desde el panel.",
+    backToDashboard: "Ir al panel",
   },
   nav: {
     home: "Inicio",
