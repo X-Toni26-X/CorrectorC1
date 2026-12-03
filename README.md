@@ -62,8 +62,8 @@ Las tres variables de Supabase deben estar definidas para salir del modo local. 
 ## 3. Supabase
 
 1. Crea un proyecto en <https://supabase.com> (región UE recomendada por el RGPD).
-2. **Aplica la migración** `supabase/migrations/20261203000000_initial_schema.sql`:
-   - Opción A (rápida): *SQL Editor → New query*, pega el archivo y ejecútalo.
+2. **Aplica las migraciones** de `supabase/migrations/`, en orden: `20261203000000_initial_schema.sql` y `20261203010000_api_grants.sql` (permisos explícitos; los proyectos nuevos de Supabase no los conceden por defecto y sin ellos todo falla con «permission denied»):
+   - Opción A (rápida): *SQL Editor → New query*, pega cada archivo y ejecútalo.
    - Opción B (Supabase CLI):
      ```bash
      npx supabase login
