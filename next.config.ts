@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
+// Decisión: no se activa `cacheComponents`. Casi todas las páginas dependen de la
+// sesión del usuario, así que se renderizan dinámicamente (modelo clásico).
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
@@ -12,6 +11,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  poweredByHeader: false,
 };
 
 export default nextConfig;

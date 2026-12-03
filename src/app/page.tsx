@@ -1,69 +1,113 @@
-import Image from "next/image";
+import { ResultView } from "@/components/result-view";
+import { CriteriaCards, ScoreHeader, StrengthsAndTips } from "@/components/grading-summary";
+import { PricingCards } from "@/components/pricing-cards";
+import { ButtonLink, Card } from "@/components/ui";
+import { fmt } from "@/i18n";
+import { mockGrading } from "@/lib/ai/mock";
+import { MOCK_DEMO_STUDENT_TEXT } from "@/lib/ai/mock-data";
+import { getOptionalAppContext } from "@/lib/auth";
+import { detectBarbarisms } from "@/lib/barbarisms";
+import { isDevPremiumEnabled, isStripeConfigured } from "@/lib/env";
+import { finalizeGrading } from "@/lib/grading";
+import { countWords } from "@/lib/words";
 
-export default function Home() {
+export default async function LandingPage() {
+  const ctx = await getOptionalAppContext();
+  const { dict, lang, llengua } = ctx;
+  const l = dict.landing;
+
+  // Ejemplo de corrección generado en modo simulación (sin coste de IA).
+  const wordCount = countWords(MOCK_DEMO_STUDENT_TEXT);
+  const example = finalizeGrading(
+    mockGrading({ text: MOCK_DEMO_STUDENT_TEXT, variety: "valencia", taskType: "carta_formal", uiLanguage: lang, wordCount, wordMin: 200, wordMax: 250 }),
+    { wordCount, wordMin: 200, wordMax: 250 },
+  );
+  const auto = detectBarbarisms(MOCK_DEMO_STUDENT_TEXT, "valencia");
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div className="space-y-20">
+      <section className="pt-6 text-center sm:pt-12">
+        <h1 className="mx-auto max-w-3xl text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+          {fmt(l.headline, { llengua })}
+        </h1>
+        <p className="mx-auto mt-5 max-w-2xl text-lg text-slate-600">{l.subheadline}</p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <ButtonLink href={ctx.user ? "/app/nova" : "/login"} className="px-6 py-3 text-base">{l.ctaPrimary}</ButtonLink>
+          <ButtonLink href="#exemple" variant="secondary" className="px-6 py-3 text-base">{l.ctaSecondary}</ButtonLink>
+        </div>
+        <p className="mt-3 text-sm text-slate-500">{l.freeNote}</p>
+        <p className="mx-auto mt-6 max-w-xl rounded-lg bg-slate-100 px-4 py-2 text-sm font-medium text-slate-700">
+          {dict.common.independent}
+        </p>
+      </section>
+
+      <section aria-labelledby="problema">
+        <h2 id="problema" className="text-2xl font-bold">{l.problemTitle}</h2>
+        <ul className="mt-6 grid gap-4 md:grid-cols-3">
+          {l.problemPoints.map((p) => (
+            <li key={p}><Card className="h-full text-slate-700">{p}</Card></li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="com-funciona">
+        <h2 id="com-funciona" className="text-2xl font-bold">{l.howTitle}</h2>
+        <ol className="mt-6 grid gap-4 md:grid-cols-3">
+          {l.howSteps.map((s, i) => (
+            <li key={s.title}>
+              <Card className="h-full">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 font-bold text-white">{i + 1}</span>
+                <h3 className="mt-3 font-semibold">{s.title}</h3>
+                <p className="mt-1 text-sm text-slate-600">{s.text}</p>
+              </Card>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="exemple" aria-labelledby="exemple-titol" className="scroll-mt-8 space-y-6">
+        <div>
+          <h2 id="exemple-titol" className="text-2xl font-bold">{l.exampleTitle}</h2>
+          <p className="mt-1 text-sm text-slate-500">{l.exampleNote}</p>
+        </div>
+        <ScoreHeader grading={example} dict={dict} />
+        <p className="text-sm text-slate-500">{dict.result.disclaimer}</p>
+        <CriteriaCards grading={example} lang={lang} />
+        <StrengthsAndTips grading={example} dict={dict} />
+        <Card>
+          <ResultView
+            text={MOCK_DEMO_STUDENT_TEXT}
+            improved={example.improved_version}
+            errors={example.errors}
+            auto={auto.map((a) => ({ start: a.start, end: a.end, suggestion: a.suggestion }))}
+            dict={{ result: dict.result, errorTypes: dict.errorTypes }}
+          />
+        </Card>
+      </section>
+
+      <section aria-labelledby="preus">
+        <h2 id="preus" className="mb-6 text-2xl font-bold">{l.pricingTitle}</h2>
+        <PricingCards
+          dict={dict}
+          loggedIn={Boolean(ctx.user)}
+          plan={ctx.profile?.plan ?? null}
+          stripeEnabled={isStripeConfigured}
+          devPremium={isDevPremiumEnabled}
+          hasCustomer={Boolean(ctx.profile?.stripe_customer_id)}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+      </section>
+
+      <section aria-labelledby="faq">
+        <h2 id="faq" className="text-2xl font-bold">{l.faqTitle}</h2>
+        <div className="mt-6 space-y-3">
+          {l.faq.map((item) => (
+            <details key={item.q} className="group rounded-xl border border-slate-200 bg-white p-4">
+              <summary className="cursor-pointer font-semibold text-slate-900">{item.q}</summary>
+              <p className="mt-2 text-slate-700">{item.a}</p>
+            </details>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+      </section>
     </div>
   );
 }
