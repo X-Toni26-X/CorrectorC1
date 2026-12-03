@@ -3,11 +3,11 @@ import type { Dictionary } from "./ca";
 /** Textos de la interfaz en castellano. "{llengua}" = "valenciano" o "catalán". */
 export const es: Dictionary = {
   meta: {
-    title: "CorrectorC1 — Corrección de redacciones para el C1 de {llengua}",
+    title: "Apte — Corrección de redacciones para el C1 de {llengua}",
     description: "Corrector con IA para preparar la expresión escrita del C1 de valenciano y de catalán.",
   },
   common: {
-    appName: "CorrectorC1",
+    appName: "Apte",
     loading: "Cargando…",
     save: "Guardar",
     saved: "Guardado",
@@ -117,7 +117,7 @@ export const es: Dictionary = {
     dailyLimit: "Has llegado al límite diario de 30 correcciones. Vuelve mañana.",
   },
   login: {
-    title: "Entra en CorrectorC1",
+    title: "Entra en Apte",
     emailLabel: "Correo electrónico",
     emailPlaceholder: "nombre@ejemplo.es",
     sendLink: "Envíame el enlace de acceso",

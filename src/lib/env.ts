@@ -43,6 +43,9 @@ export const isLocalMode = !isSupabaseConfigured;
 export const isLocalModeAllowed =
   isLocalMode && (!env.isProduction || isMockAI || value("ALLOW_LOCAL_MODE") === "true");
 
+/** Google solo se muestra si el proveedor está activado en Supabase. */
+export const isGoogleAuthEnabled = value("GOOGLE_AUTH_ENABLED") === "true";
+
 export const isStripeConfigured = Boolean(env.stripeSecretKey && env.stripePriceId);
 
 /** El botón de "pasar a premium" de prueba: sin Stripe, en desarrollo o en el modo demostración. */

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Card, Notice } from "@/components/ui";
 import { getOptionalAppContext } from "@/lib/auth";
-import { env, isLocalMode, isLocalModeAllowed } from "@/lib/env";
+import { env, isGoogleAuthEnabled, isLocalMode, isLocalModeAllowed } from "@/lib/env";
 import { LoginForm } from "./login-form";
 
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
@@ -20,7 +20,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
         {isLocalMode && !isLocalModeAllowed ? (
           <Notice tone="error">{ctx.dict.errors.configMissing}</Notice>
         ) : (
-          <LoginForm dict={ctx.dict} localMode={isLocalMode} next={next} siteUrl={env.siteUrl} />
+          <LoginForm dict={ctx.dict} localMode={isLocalMode} next={next} siteUrl={env.siteUrl} googleEnabled={isGoogleAuthEnabled} />
         )}
         <p className="mt-6 text-xs text-slate-500">
           {ctx.dict.login.terms}{" "}

@@ -7,7 +7,7 @@ import { buttonStyles, cx, Notice } from "@/components/ui";
 import type { Dictionary } from "@/i18n";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
-export function LoginForm({ dict, localMode, next, siteUrl }: { dict: Dictionary; localMode: boolean; next: string; siteUrl: string }) {
+export function LoginForm({ dict, localMode, next, siteUrl, googleEnabled }: { dict: Dictionary; localMode: boolean; next: string; siteUrl: string; googleEnabled: boolean }) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -79,14 +79,18 @@ export function LoginForm({ dict, localMode, next, siteUrl }: { dict: Dictionary
           </button>
         </form>
       )}
-      <div className="flex items-center gap-3 text-xs uppercase text-slate-400">
-        <span className="h-px flex-1 bg-slate-200" />
-        {dict.login.or}
-        <span className="h-px flex-1 bg-slate-200" />
-      </div>
-      <button type="button" onClick={signInWithGoogle} className={cx(buttonStyles.secondary, "w-full")}>
-        {dict.login.google}
-      </button>
+      {googleEnabled ? (
+        <>
+          <div className="flex items-center gap-3 text-xs uppercase text-slate-400">
+            <span className="h-px flex-1 bg-slate-200" />
+            {dict.login.or}
+            <span className="h-px flex-1 bg-slate-200" />
+          </div>
+          <button type="button" onClick={signInWithGoogle} className={cx(buttonStyles.secondary, "w-full")}>
+            {dict.login.google}
+          </button>
+        </>
+      ) : null}
       {status === "error" ? <Notice tone="error">{errorMessage ?? dict.common.error}</Notice> : null}
     </div>
   );

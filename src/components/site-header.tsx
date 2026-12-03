@@ -23,7 +23,7 @@ export function SiteHeader({
       </a>
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <Link href={loggedIn ? "/app" : "/"} className="text-lg font-extrabold tracking-tight text-slate-900">
-          Corrector<span className="text-brand-600">C1</span>
+          Apte<span className="ml-1.5 rounded-md bg-brand-600 px-1.5 py-0.5 align-middle text-xs font-bold text-white">C1</span>
         </Link>
         <nav aria-label="Principal" className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-slate-700">
           {loggedIn ? (

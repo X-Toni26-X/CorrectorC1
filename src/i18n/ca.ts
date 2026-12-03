@@ -5,11 +5,11 @@
  */
 export const ca = {
   meta: {
-    title: "CorrectorC1 — Correcció de redaccions per al C1 de {llengua}",
+    title: "Apte — Correcció de redaccions per al C1 de {llengua}",
     description: "Corrector amb IA per a preparar l'expressió escrita del C1 de valencià i de català.",
   },
   common: {
-    appName: "CorrectorC1",
+    appName: "Apte",
     loading: "Carregant…",
     save: "Guarda",
     saved: "Guardat",
@@ -119,7 +119,7 @@ export const ca = {
     dailyLimit: "Has arribat al límit diari de 30 correccions. Torna demà.",
   },
   login: {
-    title: "Entra a CorrectorC1",
+    title: "Entra a Apte",
     emailLabel: "Correu electrònic",
     emailPlaceholder: "nom@exemple.cat",
     sendLink: "Envia'm l'enllaç d'accés",

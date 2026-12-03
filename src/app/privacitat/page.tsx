@@ -1,13 +1,13 @@
 // TODO: revisar amb un professional. Esborrany de política de privacitat adaptat al RGPD.
 import { LegalPage } from "@/components/legal-page";
 
-export const metadata = { title: "Política de privacitat — CorrectorC1" };
+export const metadata = { title: "Política de privacitat — Apte" };
 
 export default function PrivacyPage() {
   return (
     <LegalPage title="Política de privacitat" updated="Esborrany. Última actualització: desembre de 2026">
       <p>
-        Aquesta política explica com tractem les dades personals a CorrectorC1, d&apos;acord amb el Reglament (UE) 2016/679
+        Aquesta política explica com tractem les dades personals a Apte, d&apos;acord amb el Reglament (UE) 2016/679
         (RGPD) i la Llei orgànica 3/2018 de protecció de dades personals i garantia dels drets digitals (LOPDGDD).
       </p>
 

@@ -1,13 +1,13 @@
 // TODO: revisar amb un professional. Esborrany de política de galetes.
 import { LegalPage } from "@/components/legal-page";
 
-export const metadata = { title: "Política de galetes — CorrectorC1" };
+export const metadata = { title: "Política de galetes — Apte" };
 
 export default function CookiesPage() {
   return (
     <LegalPage title="Política de galetes" updated="Esborrany. Última actualització: desembre de 2026">
       <p>
-        CorrectorC1 només utilitza galetes tècniques necessàries per al funcionament del servei. No utilitzem galetes
+        Apte només utilitza galetes tècniques necessàries per al funcionament del servei. No utilitzem galetes
         d&apos;analítica ni de publicitat, per la qual cosa no cal el teu consentiment (art. 22.2 de la LSSI).
       </p>
 

@@ -1,20 +1,20 @@
 // TODO: revisar amb un professional. Esborrany de termes i condicions.
 import { LegalPage } from "@/components/legal-page";
 
-export const metadata = { title: "Termes i condicions — CorrectorC1" };
+export const metadata = { title: "Termes i condicions — Apte" };
 
 export default function TermsPage() {
   return (
     <LegalPage title="Termes i condicions" updated="Esborrany. Última actualització: desembre de 2026">
       <h2>1. Objecte</h2>
       <p>
-        CorrectorC1 és una eina en línia per a practicar l&apos;expressió escrita del nivell C1 de valencià i de català
+        Apte és una eina en línia per a practicar l&apos;expressió escrita del nivell C1 de valencià i de català
         amb correccions generades per intel·ligència artificial.
       </p>
 
       <h2>2. Eina independent i nota orientativa</h2>
       <p>
-        CorrectorC1 és una eina independent, sense relació amb la JQCV, la Generalitat ni cap organisme certificador.
+        Apte és una eina independent, sense relació amb la JQCV, la Generalitat ni cap organisme certificador.
         Les notes i els resultats («apte» o «no apte») són estimacions orientatives i no tenen cap validesa oficial. La IA
         pot cometre errors: revisa sempre les correccions amb criteri propi.
       </p>

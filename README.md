@@ -1,4 +1,4 @@
-# CorrectorC1
+# Apte (CorrectorC1)
 
 Corrector con IA para preparar la expresión escrita del certificado **C1 de valenciano y de catalán** (variedades valenciana/AVL, catalán central/IEC y catalán de las Illes Balears/IEC).
 
@@ -78,7 +78,7 @@ Las tres variables de Supabase deben estar definidas para salir del modo local. 
 3. **Auth → URL Configuration**: *Site URL* = tu `NEXT_PUBLIC_SITE_URL`; en *Redirect URLs* añade `http://localhost:3000/auth/callback` y `https://TU_DOMINIO/auth/callback`.
 4. **Auth → Providers**:
    - *Email*: activado (enlace mágico). Para producción configura un SMTP propio en *Auth → SMTP Settings*.
-   - *Google*: crea un cliente OAuth en Google Cloud Console (tipo «Aplicación web») con la URI de redirección `https://TU_PROJECT_REF.supabase.co/auth/v1/callback`, y pega el Client ID y el secret en Supabase.
+   - *Google*: crea un cliente OAuth en Google Cloud Console (tipo «Aplicación web») con la URI de redirección `https://TU_PROJECT_REF.supabase.co/auth/v1/callback`, y pega el Client ID y el secret en Supabase. Después añade `GOOGLE_AUTH_ENABLED=true` en las variables de entorno: sin ella el botón de Google no se muestra.
 5. Copia en `.env.local` la URL, la `anon key` y la `service_role key` (*Project Settings → API*).
 
 ---
