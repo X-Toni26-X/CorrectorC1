@@ -6,6 +6,7 @@ import { postJson } from "@/components/client-actions";
 import { buttonStyles, cx, Notice } from "@/components/ui";
 import { CERTIFIERS, VARIETIES, VARIETY_CONFIG, type Variety } from "@/config/exams";
 import type { Dictionary, UiLanguage } from "@/i18n";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 export function PreferencesForm({ dict, variety: v0, certifier: c0, uiLanguage: l0, llengua }: { dict: Dictionary; variety: Variety; certifier: string; uiLanguage: UiLanguage; llengua: string }) {
   const router = useRouter();
@@ -96,5 +97,46 @@ export function DeleteAccount({ dict }: { dict: Dictionary }) {
       </button>
       {error ? <Notice tone="error">{dict.common.error}</Notice> : null}
     </div>
+  );
+}
+
+export function PasswordForm({ dict }: { dict: Dictionary }) {
+  const [password, setPassword] = useState("");
+  const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const [message, setMessage] = useState<string | null>(null);
+  return (
+    <form
+      className="space-y-3"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        setStatus("saving");
+        const { error } = await createSupabaseBrowserClient().auth.updateUser({ password });
+        if (error) {
+          setStatus("error");
+          setMessage((error as { code?: string }).code === "weak_password" ? dict.login.weakPassword : dict.common.error);
+          return;
+        }
+        setPassword("");
+        setStatus("saved");
+      }}
+    >
+      <p className="text-sm text-slate-700">{dict.account.passwordText}</p>
+      <label className="block text-sm">
+        <span className="mb-1 block font-medium">{dict.account.passwordNew}</span>
+        <input
+          type="password"
+          required
+          minLength={8}
+          maxLength={72}
+          autoComplete="new-password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          className="w-full rounded-lg border border-slate-300 px-3 py-2 sm:w-72"
+        />
+      </label>
+      <button type="submit" disabled={status === "saving"} className={cx(buttonStyles.secondary)}>{dict.account.passwordSave}</button>
+      {status === "saved" ? <Notice tone="success">{dict.account.passwordSaved}</Notice> : null}
+      {status === "error" ? <Notice tone="error">{message ?? dict.common.error}</Notice> : null}
+    </form>
   );
 }

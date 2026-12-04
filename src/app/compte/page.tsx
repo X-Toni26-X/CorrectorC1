@@ -2,9 +2,9 @@ import { DevPlanButton, RedirectButton } from "@/components/client-actions";
 import { ButtonLink, Card, Notice, PageTitle } from "@/components/ui";
 import { fmt } from "@/i18n";
 import { requireAppContext } from "@/lib/auth";
-import { isDevPremiumEnabled, isStripeConfigured } from "@/lib/env";
+import { isDevPremiumEnabled, isLocalMode, isStripeConfigured } from "@/lib/env";
 import { FREE_CORRECTIONS, FREE_GRAMMAR_QUESTIONS, isPremium } from "@/lib/plans";
-import { DeleteAccount, PreferencesForm } from "./account-forms";
+import { DeleteAccount, PasswordForm, PreferencesForm } from "./account-forms";
 
 export default async function AccountPage({ searchParams }: PageProps<"/compte">) {
   const { dict, profile, repo, user, llengua } = await requireAppContext("/compte");
@@ -52,6 +52,13 @@ export default async function AccountPage({ searchParams }: PageProps<"/compte">
         <h2 className="mb-4 font-semibold">{a.preferences}</h2>
         <PreferencesForm dict={dict} variety={profile.variety} certifier={profile.certifier} uiLanguage={profile.ui_language} llengua={llengua} />
       </Card>
+
+      {!isLocalMode ? (
+        <Card>
+          <h2 className="mb-2 font-semibold">{a.passwordTitle}</h2>
+          <PasswordForm dict={dict} />
+        </Card>
+      ) : null}
 
       <Card className="border-red-200">
         <h2 className="mb-2 font-semibold text-red-800">{a.deleteTitle}</h2>
