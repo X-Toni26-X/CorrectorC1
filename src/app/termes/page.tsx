@@ -1,5 +1,6 @@
 // TODO: revisar amb un professional. Esborrany de termes i condicions.
 import { LegalPage } from "@/components/legal-page";
+import { FREE_CORRECTIONS, FREE_GRAMMAR_QUESTIONS } from "@/lib/plans";
 
 export const metadata = { title: "Termes i condicions — Apte" };
 
@@ -24,7 +25,7 @@ export default function TermsPage() {
 
       <h2>4. Plans i pagaments</h2>
       <ul>
-        <li>Pla gratuït: 3 correccions i 30 preguntes de gramàtica en total.</li>
+        <li>Pla gratuït: {FREE_CORRECTIONS} correccions i {FREE_GRAMMAR_QUESTIONS} preguntes de gramàtica en total.</li>
         <li>Pla premium: 9,99 € al mes (IVA inclòs), amb correccions il·limitades subjectes a un límit antiabús de 30 al dia i tests il·limitats.</li>
         <li>La subscripció es renova automàticament cada mes i la pots cancel·lar en qualsevol moment des del portal de pagaments; continuaràs tenint accés fins al final del període pagat.</li>
         <li>

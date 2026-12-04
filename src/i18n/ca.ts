@@ -55,7 +55,7 @@ export const ca = {
       "Escriu una redacció en el format real de la prova, rep una nota orientativa per criteris i descobreix els errors que et fan suspendre.",
     ctaPrimary: "Prova-ho gratis",
     ctaSecondary: "Veure un exemple",
-    freeNote: "3 correccions gratuïtes. Sense targeta.",
+    freeNote: "{corrections} correccions gratuïtes. Sense targeta.",
     problemTitle: "L'expressió escrita és la part amb més suspensos",
     problemPoints: [
       "Ningú no et corregeix les redaccions a temps ni amb els criteris de la prova.",

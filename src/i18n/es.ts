@@ -53,7 +53,7 @@ export const es: Dictionary = {
       "Escribe una redacción en el formato real de la prueba, recibe una nota orientativa por criterios y descubre los errores que te hacen suspender.",
     ctaPrimary: "Pruébalo gratis",
     ctaSecondary: "Ver un ejemplo",
-    freeNote: "3 correcciones gratuitas. Sin tarjeta.",
+    freeNote: "{corrections} correcciones gratuitas. Sin tarjeta.",
     problemTitle: "La expresión escrita es la parte con más suspensos",
     problemPoints: [
       "Nadie te corrige las redacciones a tiempo ni con los criterios de la prueba.",

@@ -10,6 +10,7 @@ import { detectBarbarisms } from "@/lib/barbarisms";
 import { isDevPremiumEnabled, isStripeConfigured, isWaitlistMode } from "@/lib/env";
 import { isOnWaitlist } from "@/lib/waitlist";
 import { finalizeGrading } from "@/lib/grading";
+import { FREE_CORRECTIONS } from "@/lib/plans";
 import { countWords } from "@/lib/words";
 
 export default async function LandingPage() {
@@ -36,7 +37,7 @@ export default async function LandingPage() {
           <ButtonLink href={ctx.user ? "/app/nova" : "/login"} className="px-6 py-3 text-base">{l.ctaPrimary}</ButtonLink>
           <ButtonLink href="#exemple" variant="secondary" className="px-6 py-3 text-base">{l.ctaSecondary}</ButtonLink>
         </div>
-        <p className="mt-3 text-sm text-slate-500">{l.freeNote}</p>
+        <p className="mt-3 text-sm text-slate-500">{fmt(l.freeNote, { corrections: FREE_CORRECTIONS })}</p>
         <p className="mx-auto mt-6 max-w-xl rounded-lg bg-slate-100 px-4 py-2 text-sm font-medium text-slate-700">
           {dict.common.independent}
         </p>
