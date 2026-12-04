@@ -125,6 +125,14 @@ En cuanto configures `ANTHROPIC_API_KEY` sin Supabase, el modo demostración se 
 
 ---
 
+## 6 bis. Fase beta: lista de espera en lugar de cobrar
+
+Con `BILLING_MODE=waitlist` (valor por defecto) la app no cobra: el plan Premium muestra el precio y un formulario de lista de espera con comentario opcional, y el muro de pago invita a apuntarse. Las altas se ven en `/admin/llista` (correos de `ADMIN_EMAILS`).
+
+- Ajusta la generosidad de la beta con `FREE_CORRECTIONS` y `FREE_GRAMMAR_QUESTIONS`.
+- Para empezar a cobrar: configura Stripe (sección 5), pon `BILLING_MODE=stripe` y vuelve a desplegar. La lista de espera sigue en la base de datos para avisar a los apuntados.
+- Migración: `supabase/migrations/20261204000000_waitlist.sql`.
+
 ## 7. Estructura
 
 ```

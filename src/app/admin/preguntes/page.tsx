@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AdminTabs } from "@/components/admin-tabs";
 import { Notice, PageTitle, cx } from "@/components/ui";
 import { requireAppContext } from "@/lib/auth";
 import { getAdminRepo } from "@/lib/db";
@@ -20,6 +21,7 @@ export default async function AdminQuestionsPage({ searchParams }: PageProps<"/a
 
   return (
     <div>
+      <AdminTabs dict={dict} current="questions" />
       <PageTitle>{dict.admin.title}</PageTitle>
       <nav className="mb-6 flex gap-2" aria-label={dict.admin.title}>
         {(["pending", "approved"] as const).map((s) => (

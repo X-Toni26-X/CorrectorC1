@@ -46,7 +46,16 @@ export const isLocalModeAllowed =
 /** Google solo se muestra si el proveedor está activado en Supabase. */
 export const isGoogleAuthEnabled = value("GOOGLE_AUTH_ENABLED") === "true";
 
-export const isStripeConfigured = Boolean(env.stripeSecretKey && env.stripePriceId);
+/**
+ * Modo de cobro:
+ * - "waitlist" (por defecto): no se cobra; el plan premium muestra una lista de espera.
+ * - "stripe": cobros con Stripe (requiere las claves de Stripe).
+ */
+export const billingMode: "waitlist" | "stripe" = value("BILLING_MODE") === "stripe" ? "stripe" : "waitlist";
+export const isWaitlistMode = billingMode === "waitlist";
+
+/** Stripe solo se usa en modo "stripe" y con las claves configuradas. */
+export const isStripeConfigured = billingMode === "stripe" && Boolean(env.stripeSecretKey && env.stripePriceId);
 
 /** El botón de "pasar a premium" de prueba: sin Stripe, en desarrollo o en el modo demostración. */
 export const isDevPremiumEnabled = !isStripeConfigured && (!env.isProduction || isLocalModeAllowed);

@@ -5,7 +5,8 @@ import { Card } from "@/components/ui";
 import { CERTIFIERS, TASK_TYPE_CONFIG, VARIETY_CONFIG } from "@/config/exams";
 import { fmt } from "@/i18n";
 import { requireAppContext } from "@/lib/auth";
-import { isDevPremiumEnabled, isStripeConfigured } from "@/lib/env";
+import { isDevPremiumEnabled, isStripeConfigured, isWaitlistMode } from "@/lib/env";
+import { isOnWaitlist } from "@/lib/waitlist";
 import { FREE_CORRECTIONS, isPremium } from "@/lib/plans";
 import { splitInstructions } from "@/lib/task";
 import { TaskEditor } from "./task-editor";
@@ -46,7 +47,7 @@ export default async function TaskPage({ params }: PageProps<"/app/tasca/[id]">)
         </details>
       ) : null}
 
-      {exhausted ? <Paywall dict={dict} stripeEnabled={isStripeConfigured} devPremium={isDevPremiumEnabled} /> : null}
+      {exhausted ? <Paywall dict={dict} stripeEnabled={isStripeConfigured} devPremium={isDevPremiumEnabled} waitlist={isWaitlistMode} waitlistJoined={await isOnWaitlist(user.id)} /> : null}
 
       <TaskEditor taskId={task.id} wordMin={task.word_min} wordMax={task.word_max} timeLimitMinutes={task.time_limit_minutes} disabled={exhausted} dict={dict} />
 

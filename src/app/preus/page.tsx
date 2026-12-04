@@ -1,7 +1,8 @@
 import { PricingCards } from "@/components/pricing-cards";
 import { Notice, PageTitle } from "@/components/ui";
 import { getOptionalAppContext } from "@/lib/auth";
-import { isDevPremiumEnabled, isStripeConfigured } from "@/lib/env";
+import { isDevPremiumEnabled, isStripeConfigured, isWaitlistMode } from "@/lib/env";
+import { isOnWaitlist } from "@/lib/waitlist";
 
 export default async function PricingPage({ searchParams }: PageProps<"/preus">) {
   const ctx = await getOptionalAppContext();
@@ -17,6 +18,8 @@ export default async function PricingPage({ searchParams }: PageProps<"/preus">)
         stripeEnabled={isStripeConfigured}
         devPremium={isDevPremiumEnabled}
         hasCustomer={Boolean(ctx.profile?.stripe_customer_id)}
+        waitlist={isWaitlistMode}
+        waitlistJoined={await isOnWaitlist(ctx.user?.id)}
       />
     </div>
   );

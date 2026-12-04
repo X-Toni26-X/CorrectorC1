@@ -83,6 +83,13 @@ export type BillingPatch = Partial<
   Pick<Profile, "plan" | "stripe_customer_id" | "stripe_subscription_id" | "subscription_status">
 >;
 
+export interface WaitlistRow {
+  user_id: string;
+  email: string;
+  comment: string | null;
+  created_at: string;
+}
+
 export type PreferencesPatch = Pick<Profile, "variety" | "certifier" | "ui_language">;
 
 /**
@@ -117,6 +124,12 @@ export interface Repo {
   adminListQuestions(status: "pending" | "approved", limit: number): Promise<GrammarQuestionRow[]>;
   adminUpdateQuestion(id: string, patch: Partial<Omit<GrammarQuestionRow, "id" | "created_at">>): Promise<void>;
   adminDeleteQuestion(id: string): Promise<void>;
+
+  getWaitlistEntry(userId: string): Promise<WaitlistRow | null>;
+  /** Alta en la lista de espera; si ya estaba, actualiza el comentario. */
+  joinWaitlist(userId: string, email: string, comment: string | null): Promise<void>;
+  adminListWaitlist(limit: number): Promise<WaitlistRow[]>;
+  adminCountWaitlist(): Promise<number>;
 
   deleteUserData(userId: string): Promise<void>;
 }

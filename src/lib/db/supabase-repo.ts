@@ -12,6 +12,7 @@ import type {
   SubmissionRow,
   SubmissionWithTask,
   TaskRow,
+  WaitlistRow,
 } from "./types";
 
 const TASK_SUMMARY = "id, task_type, instructions, variety, certifier, word_min, word_max";
@@ -211,6 +212,32 @@ export class SupabaseRepo implements Repo {
 
   async adminDeleteQuestion(id: string) {
     check(await this.admin.from("grammar_questions").delete().eq("id", id));
+  }
+
+  async getWaitlistEntry(userId: string) {
+    return check(await this.db.from("waitlist").select("*").eq("user_id", userId).maybeSingle()) as WaitlistRow | null;
+  }
+
+  async joinWaitlist(userId: string, email: string, comment: string | null) {
+    // Cliente admin: el userId viene de la sesión verificada en el servidor.
+    const existing = check(await this.admin.from("waitlist").select("user_id").eq("user_id", userId).maybeSingle());
+    if (existing) {
+      if (comment) check(await this.admin.from("waitlist").update({ comment }).eq("user_id", userId));
+    } else {
+      check(await this.admin.from("waitlist").insert({ user_id: userId, email, comment }));
+    }
+  }
+
+  async adminListWaitlist(limit: number) {
+    return check(
+      await this.admin.from("waitlist").select("*").order("created_at", { ascending: false }).limit(limit),
+    ) as WaitlistRow[];
+  }
+
+  async adminCountWaitlist() {
+    const { count, error } = await this.admin.from("waitlist").select("user_id", { count: "exact", head: true });
+    if (error) throw new Error(`Supabase: ${error.message}`);
+    return count ?? 0;
   }
 
   async deleteUserData(userId: string) {

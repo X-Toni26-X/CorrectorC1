@@ -8,12 +8,14 @@ export function SiteHeader({
   llengua,
   loggedIn,
   admin,
+  beta = false,
 }: {
   dict: Dictionary;
   lang: UiLanguage;
   llengua: string;
   loggedIn: boolean;
   admin: boolean;
+  beta?: boolean;
 }) {
   const caLabel = lang === "es" ? (llengua === "valenciano" ? "VAL" : "CAT") : llengua === "valencià" ? "VAL" : "CAT";
   return (
@@ -24,6 +26,7 @@ export function SiteHeader({
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <Link href={loggedIn ? "/app" : "/"} className="text-lg font-extrabold tracking-tight text-slate-900">
           Apte<span className="ml-1.5 rounded-md bg-brand-600 px-1.5 py-0.5 align-middle text-xs font-bold text-white">C1</span>
+          {beta ? <span className="ml-1.5 align-middle text-xs font-semibold uppercase tracking-wide text-emerald-700">{dict.pricing.beta}</span> : null}
         </Link>
         <nav aria-label="Principal" className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium text-slate-700">
           {loggedIn ? (
@@ -32,7 +35,7 @@ export function SiteHeader({
               <Link href="/app/nova" className="hover:text-slate-900">{dict.nav.newTask}</Link>
               <Link href="/app/gramatica" className="hover:text-slate-900">{dict.nav.grammar}</Link>
               <Link href="/compte" className="hover:text-slate-900">{dict.nav.account}</Link>
-              {admin ? <Link href="/admin/preguntes" className="hover:text-slate-900">{dict.nav.admin}</Link> : null}
+              {admin ? <Link href="/admin/llista" className="hover:text-slate-900">{dict.nav.admin}</Link> : null}
               <LogoutButton label={dict.nav.logout} />
             </>
           ) : (

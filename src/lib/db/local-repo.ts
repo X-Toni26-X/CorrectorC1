@@ -18,6 +18,7 @@ import type {
   SubmissionRow,
   SubmissionWithTask,
   TaskRow,
+  WaitlistRow,
 } from "./types";
 
 /**
@@ -36,6 +37,7 @@ interface LocalDb {
   submissions: SubmissionRow[];
   grammar_questions: GrammarQuestionRow[];
   grammar_answers: GrammarAnswerRow[];
+  waitlist?: WaitlistRow[];
 }
 
 // En Vercel solo se puede escribir en el directorio temporal (datos efímeros).
@@ -62,6 +64,7 @@ function seed(): LocalDb {
       })),
     ),
     grammar_answers: [],
+    waitlist: [],
   };
 }
 
@@ -270,8 +273,30 @@ export class LocalRepo implements Repo {
     });
   }
 
+  async getWaitlistEntry(userId: string) {
+    return load().waitlist?.find((w) => w.user_id === userId) ?? null;
+  }
+
+  async joinWaitlist(userId: string, email: string, comment: string | null) {
+    mutate((db) => {
+      db.waitlist ??= [];
+      const existing = db.waitlist.find((w) => w.user_id === userId);
+      if (existing) existing.comment = comment ?? existing.comment;
+      else db.waitlist.push({ user_id: userId, email, comment, created_at: new Date().toISOString() });
+    });
+  }
+
+  async adminListWaitlist(limit: number) {
+    return [...(load().waitlist ?? [])].sort((a, b) => b.created_at.localeCompare(a.created_at)).slice(0, limit);
+  }
+
+  async adminCountWaitlist() {
+    return load().waitlist?.length ?? 0;
+  }
+
   async deleteUserData(userId: string) {
     mutate((db) => {
+      db.waitlist = (db.waitlist ?? []).filter((w) => w.user_id !== userId);
       db.profiles = db.profiles.filter((p) => p.id !== userId);
       db.tasks = db.tasks.filter((t) => t.user_id !== userId);
       db.submissions = db.submissions.filter((s) => s.user_id !== userId);

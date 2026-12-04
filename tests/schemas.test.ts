@@ -119,3 +119,16 @@ describe("esquema de preguntas de gramática", () => {
     expect(grammarQuestionSchema.safeParse({ question: "Tria la forma", options: ["a", "b"], correct_answer: "c", explanation: "Explicació" }).success).toBe(false);
   });
 });
+
+describe("waitlistRequestSchema", () => {
+  it("acepta el alta sin comentario y normaliza a null", async () => {
+    const { waitlistRequestSchema } = await import("@/lib/schemas");
+    expect(waitlistRequestSchema.parse({}).comment).toBeNull();
+    expect(waitlistRequestSchema.parse({ comment: "   " }).comment).toBeNull();
+  });
+  it("recorta el comentario y rechaza los demasiado largos", async () => {
+    const { waitlistRequestSchema } = await import("@/lib/schemas");
+    expect(waitlistRequestSchema.parse({ comment: "  Més temes  " }).comment).toBe("Més temes");
+    expect(waitlistRequestSchema.safeParse({ comment: "a".repeat(1001) }).success).toBe(false);
+  });
+});

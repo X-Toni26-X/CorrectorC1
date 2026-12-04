@@ -46,6 +46,11 @@ export const gradeRequestSchema = z.object({
 });
 export type GradeRequest = z.infer<typeof gradeRequestSchema>;
 
+/** Alta en la lista de espera de premium (comentario opcional). */
+export const waitlistRequestSchema = z.object({
+  comment: z.string().trim().max(1000).optional().transform((v) => (v ? v : null)),
+});
+
 export const profileUpdateSchema = z
   .object({
     variety: varietySchema,

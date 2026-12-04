@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { fmt } from "@/i18n";
 import { getOptionalAppContext } from "@/lib/auth";
-import { isLocalMode, isMockAI } from "@/lib/env";
+import { isLocalMode, isMockAI, isWaitlistMode } from "@/lib/env";
 import "./globals.css";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -29,7 +29,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             {[isMockAI ? ctx.dict.common.mockBanner : null, isLocalMode ? ctx.dict.common.localBanner : null].filter(Boolean).join(" · ")}
           </div>
         ) : null}
-        <SiteHeader dict={ctx.dict} lang={ctx.lang} llengua={ctx.llengua} loggedIn={Boolean(ctx.user)} admin={ctx.admin} />
+        <SiteHeader dict={ctx.dict} lang={ctx.lang} llengua={ctx.llengua} loggedIn={Boolean(ctx.user)} admin={ctx.admin} beta={isWaitlistMode} />
         <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
           {children}
         </main>

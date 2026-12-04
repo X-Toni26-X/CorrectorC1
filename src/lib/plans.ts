@@ -1,8 +1,16 @@
 import type { Profile } from "@/lib/db/types";
 
-/** Límites de los planes (controlados en el servidor). */
-export const FREE_CORRECTIONS = 3;
-export const FREE_GRAMMAR_QUESTIONS = 30;
+function envInt(name: string, fallback: number, min: number, max: number): number {
+  const n = Number.parseInt(process.env[name] ?? "", 10);
+  return Number.isFinite(n) && n >= min && n <= max ? n : fallback;
+}
+
+/**
+ * Límites de los planes (controlados en el servidor). Los gratuitos se pueden
+ * ajustar desde las variables de entorno, por ejemplo para una beta más generosa.
+ */
+export const FREE_CORRECTIONS = envInt("FREE_CORRECTIONS", 3, 0, 1000);
+export const FREE_GRAMMAR_QUESTIONS = envInt("FREE_GRAMMAR_QUESTIONS", 30, 0, 10000);
 export const PREMIUM_DAILY_CORRECTIONS = 30;
 export const PREMIUM_PRICE_LABEL = "9,99 €";
 

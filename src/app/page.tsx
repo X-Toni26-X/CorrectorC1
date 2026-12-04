@@ -7,7 +7,8 @@ import { mockGrading } from "@/lib/ai/mock";
 import { MOCK_DEMO_STUDENT_TEXT } from "@/lib/ai/mock-data";
 import { getOptionalAppContext } from "@/lib/auth";
 import { detectBarbarisms } from "@/lib/barbarisms";
-import { isDevPremiumEnabled, isStripeConfigured } from "@/lib/env";
+import { isDevPremiumEnabled, isStripeConfigured, isWaitlistMode } from "@/lib/env";
+import { isOnWaitlist } from "@/lib/waitlist";
 import { finalizeGrading } from "@/lib/grading";
 import { countWords } from "@/lib/words";
 
@@ -94,6 +95,8 @@ export default async function LandingPage() {
           stripeEnabled={isStripeConfigured}
           devPremium={isDevPremiumEnabled}
           hasCustomer={Boolean(ctx.profile?.stripe_customer_id)}
+          waitlist={isWaitlistMode}
+          waitlistJoined={await isOnWaitlist(ctx.user?.id)}
         />
       </section>
 
