@@ -129,6 +129,9 @@ export const ca = {
     demo: "Entra amb l'usuari de demostració",
     demoNote: "Supabase no està configurat: s'utilitza un usuari local de demostració.",
     errorCallback: "No s'ha pogut iniciar la sessió. Torna-ho a provar.",
+    rateLimited: "Ara mateix s'han enviat massa enllaços. Espera uns minuts i torna-ho a provar.",
+    invalidEmail: "Revisa l'adreça de correu.",
+    sendFailed: "No s'ha pogut enviar l'enllaç. Torna-ho a provar d'ací a uns minuts.",
     terms: "En continuar acceptes els termes i la política de privacitat.",
   },
   dashboard: {

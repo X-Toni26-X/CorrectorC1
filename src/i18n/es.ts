@@ -127,6 +127,9 @@ export const es: Dictionary = {
     demo: "Entrar con el usuario de demostración",
     demoNote: "Supabase no está configurado: se usa un usuario local de demostración.",
     errorCallback: "No se ha podido iniciar la sesión. Vuelve a intentarlo.",
+    rateLimited: "Ahora mismo se han enviado demasiados enlaces. Espera unos minutos y vuelve a intentarlo.",
+    invalidEmail: "Revisa la dirección de correo.",
+    sendFailed: "No se ha podido enviar el enlace. Vuelve a intentarlo en unos minutos.",
     terms: "Al continuar aceptas los términos y la política de privacidad.",
   },
   dashboard: {

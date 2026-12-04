@@ -44,7 +44,11 @@ export function LoginForm({ dict, localMode, next, siteUrl, googleEnabled }: { d
     const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectTo } });
     if (error) {
       setStatus("error");
-      setErrorMessage(error.message);
+      // Mensajes de Supabase (en inglés) traducidos a lo que el usuario puede hacer.
+      const code = (error as { code?: string }).code ?? "";
+      if (error.status === 429 || code.includes("rate_limit")) setErrorMessage(dict.login.rateLimited);
+      else if (code === "email_address_invalid" || code === "validation_failed") setErrorMessage(dict.login.invalidEmail);
+      else setErrorMessage(dict.login.sendFailed);
     } else setStatus("sent");
   };
 
@@ -53,7 +57,7 @@ export function LoginForm({ dict, localMode, next, siteUrl, googleEnabled }: { d
     const { error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo } });
     if (error) {
       setStatus("error");
-      setErrorMessage(error.message);
+      setErrorMessage(dict.login.sendFailed);
     }
   };
 
