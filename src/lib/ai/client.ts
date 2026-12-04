@@ -35,16 +35,17 @@ export interface StructuredCallOptions<S extends z.ZodType> {
 /**
  * Llamada a Claude con salida estructurada (JSON validado contra el esquema "wire").
  * - Pensamiento adaptativo (por defecto en los modelos actuales).
- * - Fallback de servidor activado: si el modelo rechaza la petición por política,
- *   la API la reintenta con su modelo de respaldo por defecto.
+ * - Fallback de servidor (salvo Haiku, que no lo admite): si el modelo rechaza la
+ *   petición por política, la API la reintenta con su modelo de respaldo por defecto.
  * Devuelve el objeto parseado; la validación estricta la hace quien llama.
  */
 export async function callStructured<S extends z.ZodType>(opts: StructuredCallOptions<S>): Promise<z.infer<S>> {
+  // Haiku no tiene fallback de servidor: enviar `fallbacks` con ese modelo da un 400.
+  const fallback = opts.model.includes("haiku") ? {} : { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const };
   const response = await getClient().beta.messages.parse({
     model: opts.model,
     max_tokens: opts.maxTokens,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
+    ...fallback,
     system: opts.system,
     messages: [{ role: "user", content: opts.user }],
     output_config: {
